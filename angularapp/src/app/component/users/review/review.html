@@ -1,0 +1,13 @@
+<div class="review-container">
+  <h2>Customer Reviews</h2>
+
+  <div class="review-card" *ngFor="let review of reviews">
+    <div class="review-header">
+      <h3>{{ review.name }}</h3>
+      <div class="stars">
+        <span *ngFor="let star of [].constructor(review.rating)">⭐</span>
+      </div>
+    </div>
+    <p class="comment">{{ review.comment }}</p>
+  </div>
+</div>

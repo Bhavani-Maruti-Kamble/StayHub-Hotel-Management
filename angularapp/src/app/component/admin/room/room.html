@@ -1,0 +1,30 @@
+<div class="room-container">
+  <h2>Rooms</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Room Number</th>
+        <th>Type</th>
+        <th>Price (₹)</th>
+        <th>Available</th>
+        <th>Hotel</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let room of rooms">
+        <td>{{ room.roomId }}</td>
+        <td>{{ room.roomNumber }}</td>
+        <td>{{ room.roomType }}</td>
+        <td>{{ room.pricePerNight }}</td>
+        <td>
+          <span [class.available]="room.available" [class.unavailable]="!room.available">
+            {{ room.available ? 'Yes' : 'No' }}
+          </span>
+        </td>
+        <td>{{ room.hotelName }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

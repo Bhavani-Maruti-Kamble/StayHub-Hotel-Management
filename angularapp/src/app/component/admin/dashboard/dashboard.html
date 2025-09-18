@@ -1,0 +1,127 @@
+<div class="admin-dashboard">
+  <header class="dashboard-header">
+    <h1>🏨 Admin Dashboard</h1>
+    <div class="admin-info">
+      <span class="welcome-text">Welcome, Admin!</span>
+      <button routerLink="/admin/login" class="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <div class="dashboard-stats">
+    <div class="stat-card">
+      <div class="stat-icon">👥</div>
+      <div class="stat-info">
+        <h3>{{ totalUsers }}</h3>
+        <p>Total Users</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🏨</div>
+      <div class="stat-info">
+        <h3>{{ totalHotels }}</h3>
+        <p>Total Hotels</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📅</div>
+      <div class="stat-info">
+        <h3>{{ totalReservations }}</h3>
+        <p>Reservations</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">💰</div>
+      <div class="stat-info">
+        <h3>₹{{ totalRevenue }}</h3>
+        <p>Total Revenue</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="management-section">
+    <h2>Management Modules</h2>
+    <div class="grid">
+      <div class="management-card" routerLink="/admin/users">
+        <div class="card-icon">👥</div>
+        <h3>User Management</h3>
+        <p>Manage users, roles, and permissions</p>
+        <div class="card-actions">
+          <span class="action-count">{{ totalUsers }} users</span>
+        </div>
+      </div>
+
+      <div class="management-card" routerLink="/admin/hotels">
+        <div class="card-icon">🏨</div>
+        <h3>Hotel Management</h3>
+        <p>Add, edit, and manage hotels</p>
+        <div class="card-actions">
+          <span class="action-count">{{ totalHotels }} hotels</span>
+        </div>
+      </div>
+
+      <div class="management-card" routerLink="/admin/hotel-details">
+        <div class="card-icon">🔍</div>
+        <h3>Hotel Details</h3>
+        <p>View and browse hotel listings</p>
+        <div class="card-actions">
+          <span class="action-count">Browse hotels</span>
+        </div>
+      </div>
+
+      <div class="management-card" routerLink="/admin/rooms">
+        <div class="card-icon">🛏️</div>
+        <h3>Room Management</h3>
+        <p>Manage room types and availability</p>
+        <div class="card-actions">
+          <span class="action-count">Manage rooms</span>
+        </div>
+      </div>
+
+      <div class="management-card" routerLink="/admin/reservations">
+        <div class="card-icon">📅</div>
+        <h3>Reservation Management</h3>
+        <p>View and manage bookings</p>
+        <div class="card-actions">
+          <span class="action-count">{{ totalReservations }} bookings</span>
+        </div>
+      </div>
+
+      <div class="management-card" routerLink="/admin/payments">
+        <div class="card-icon">💳</div>
+        <h3>Payment Management</h3>
+        <p>Track payments and transactions</p>
+        <div class="card-actions">
+          <span class="action-count">₹{{ totalRevenue }}</span>
+        </div>
+      </div>
+
+      <div class="management-card" routerLink="/admin/reviews">
+        <div class="card-icon">⭐</div>
+        <h3>Review Management</h3>
+        <p>Moderate and manage reviews</p>
+        <div class="card-actions">
+          <span class="action-count">Manage reviews</span>
+        </div>
+      </div>
+
+      <div class="management-card" routerLink="/admin/analytics">
+        <div class="card-icon">📊</div>
+        <h3>Analytics & Reports</h3>
+        <p>View system analytics and reports</p>
+        <div class="card-actions">
+          <span class="action-count">View reports</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="action-buttons">
+      <button class="quick-btn" (click)="addNewUser()">+ Add User</button>
+      <button class="quick-btn" (click)="addNewHotel()">+ Add Hotel</button>
+      <button class="quick-btn" (click)="viewReports()">📊 View Reports</button>
+      <button class="quick-btn" (click)="systemSettings()">⚙️ Settings</button>
+    </div>
+  </div>
+</div>

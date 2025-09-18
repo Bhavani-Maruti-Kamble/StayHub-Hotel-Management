@@ -1,0 +1,318 @@
+<!-- Background wrapper -->
+<div class="glitter-background">
+  <canvas id="glitter-canvas"></canvas>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fas fa-hotel"></i>🏨 StayHub..
+    </div>
+    <div class="back-btn">
+      <button routerLink="/admin/dashboard" class="back-button">← Back to Dashboard</button>
+    </div>
+    <nav class="nav-links">
+      <!-- 🏠 Homes -->
+      <a href="#"><i class="fa-solid fa-building"></i> Homes</a>
+
+      <!-- ✈️ Experiences -->
+      <a href="#"><i class="fa-solid fa-plane-departure"></i> Experiences</a>
+
+      <!-- 🛎️ Services -->
+      <a href="#"><i class="fa-solid fa-handshake-angle"></i> Services</a>
+    </nav>
+
+    <div class="actions">
+      <a href="#">Become a host🔥</a>
+      <button class="lang">🌐</button>
+      <button class="menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <div class="search-item">
+      <label for="where">Where?</label>
+      <input type="text" id="where" placeholder="Search destinations">
+    </div>
+
+    <div class="search-item">
+      <label for="checkin">Check In</label>
+      <input type="date" id="checkin">
+    </div>
+
+    <div class="search-item">
+      <label for="checkout">Check Out</label>
+      <input type="date" id="checkout">
+    </div>
+
+    <div class="search-item">
+      <label for="who">Who?</label>
+      <input type="text" id="who" placeholder="Add guests">
+    </div>
+
+    <!-- ✅ Search button inside -->
+    <button type="submit" class="search-btn" (click)="onSearch()">🔍</button>
+  </div>
+
+  <!-- Listings Section -->
+  <section class="listings">
+    <h2>popular homes in Paris..</h2>
+    <div class="carousel">
+      <button class="scroll-btn left">❮</button>
+      <div class="cards">
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/index page 0.jpg" alt="Room in Paris">
+          <div class="card-info">
+            <h4>Room in Villejuif </h4>
+            <p>Stay with Krushya (Hosting for 7 Years)</p>
+            <h5><u>₹35,719</u></h5>
+            <p> for 5 days .</p>
+            <div class="card-rating"><i class="fa fa-star"></i> ⭐4.9</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/index page 1.jpg" alt="Room">
+          <div class="card-info">
+            <h4>Room in Saint-Denis</h4>
+            <p>Stay with Vincenzo. (Hosting for 13 years)</p>
+            <h5><u>₹17,699</u></h5>
+            <p> for 5 days.</p>
+            <div class="card-rating"><i class="fa fa-star"></i> ⭐4.8</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/index page2.jpg" alt="Room">
+          <div class="card-info">
+            <h4>Room in Creteil</h4>
+            <p>Stay with Pauline. (Hosting for 10 years)</p>
+            <h5><u>₹17,566</u></h5>
+            <p> for 5 days .</p>
+            <div class="card-rating"><i class="fa fa-star"></i> ⭐5.0</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/index page3.jpeg" alt="Room">
+          <div class="card-info">
+            <h4>Room in Drancy</h4>
+            <p>Stay with Paula. (Hosting for 6 years)</p>
+            <h5><u>₹18,250</u></h5>
+            <p> for 5 days.</p>
+            <div class="card-rating"><i class="fa fa-star"></i> ⭐4.8</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/index page 4.jpeg" alt="Room">
+          <div class="card-info">
+            <h4>Room in Drancy</h4>
+            <p>Stay with Paula.(Hosting for 6 years)</p>
+            <h5><u>₹18,250</u></h5>
+            <p> for 5 days.</p>
+            <div class="card-rating"><i class="fa fa-star"></i> ⭐5.0</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/index page 5.jpg" alt="Room">
+          <div class="card-info">
+            <h4>Room in Montreuil</h4>
+            <p>Stay with Elodie. (Hosting for 9 years)</p>
+            <h5><u>₹29,766</u></h5>
+            <p> for 5 days.</p>
+            <div class="card-rating"><i class="fa fa-star"></i> ⭐4.7</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+      </div>
+      <button class="scroll-btn right">❯</button>
+    </div>
+  </section>
+
+  <section class="listings">
+    <h2>popular homes in Goa..</h2>
+    <div class="carousel">
+      <button class="scroll-btn left">❮</button>
+      <div class="cards">
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/goa 6.jpg" alt="Room in Goa">
+          <div class="card-info">
+            <h4>Hotel room in North Goa</h4>
+            <p>Snug 3BH: Jaccuzzi & Pool Vibes Private fenced back garden</p>
+            <h5><u>₹5,900</u></h5>
+            <p> for 1 day.</p>
+            <div class="card-rating"><i class="fa fa-star"></i> ⭐4.7</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/goa 1.jpeg" alt="Room">
+          <div class="card-info">
+            <h4>Flat in Candolim</h4>
+            <p>Welcome to Our Cozy 2BHK Near Candolim.2 beds.2bedrooms</p>
+            <h5><u>₹2,400</u></h5>
+            <p>for 1 day.</p>
+            <div class="card-rating"><i class="fa fa-star"></i> ⭐4.5</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/goa 2.jpeg" alt="Room">
+          <div class="card-info">
+            <h4>Flat in Carmona</h4>
+            <p>Rohini's Goa Guesthouse.Dedicated workspace</p>
+            <h5><u>₹29,383</u></h5>
+            <p>monthly</p>
+            <div class="card-rating"><i class="fa fa-star"></i>⭐4.6</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/goa 3.jpg" alt="Room">
+          <div class="card-info">
+            <h4>Flat in Calangute</h4>
+            <p>Luxe 1BHK/Large pools/ Steam/Sauna</p>
+            <h5><u>₹26,169</u></h5>
+            <p>for 8 days</p>
+            <div class="card-rating"><i class="fa fa-star"></i>⭐5.0</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/goa 4.jpg" alt="Room">
+          <div class="card-info">
+            <h4>Apartment in Canacona</h4>
+            <p>Eutierria-Living:  Bright & enticing </p>
+            <h5><u>₹29,011</u></h5>
+            <p> for 7 days.</p>
+            <div class="card-rating"><i class="fa fa-star"></i> ⭐4.9</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/goa 5.webp" alt="Room">
+          <div class="card-info">
+            <h4>Apartment in Siolim</h4>
+            <p>SunAura 1BHK  near(Thalassa Morjim Arambol)Siolim</p>
+            <h5><u>₹11,420</u></h5>
+            <p>for 4 days.</p>
+            <div class="card-rating"><i class="fa fa-star"></i> ⭐4.8</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+      </div>
+      <button class="scroll-btn right">❯</button>
+    </div>
+  </section>
+
+  <section class="listings">
+    <h2>popular homes in Bengaluru..</h2>
+    <div class="carousel">
+      <button class="scroll-btn left">❮</button>
+      <div class="cards">
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/bnglr 1.jpg" alt="Room in Bengaluru">
+          <div class="card-info">
+            <h4>Room in Bengaluru Urban</h4>
+            <p>Cozy Penthouse with Exclusive Terrace,  Koramanglala</p>
+            <h5><u>₹24,251</u></h5>
+            <p>for 3 days.</p>
+            <div class="card-rating"><i class="fa fa-star"></i> ⭐4.9</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/bnglr 2.jpg" alt="Room">
+          <div class="card-info">
+            <h4>Room in Bengaluru Urban</h4>
+            <p>Stay with Kanchan. Enterpreneur  Banglore's Best 1BHK in E-City</p>
+            <h5><u>₹18,730</u></h5>
+            <p>for 10 days.</p>
+            <div class="card-rating"><i class="fa fa-star"></i>⭐4.8</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/bnglr 3.jpg" alt="Room">
+          <div class="card-info">
+            <h4>Room in Bengaluru Urban</h4>
+            <p>Stay with Vidyut  Work among Clouds</p>
+            <h5><u>₹16,799</u></h5>
+            <p>for 10 days.</p>
+            <div class="card-rating"><i class="fa fa-star"></i> ⭐5.0</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/bnglr 4.jpg" alt="Room">
+          <div class="card-info">
+            <h4>Room in Bengaluru Urban</h4>
+            <p>Stay with Mohit Shepherds homes Stylish room with a king bed</p>
+            <h5><u>₹28,262</u></h5>
+            <p>for 10 days.</p>
+            <div class="card-rating"><i class="fa fa-star"></i> ⭐4.8</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/bnglr 5.jpeg" alt="Room">
+          <div class="card-info">
+            <h4>Room in Bengaluru Urban</h4>
+            <p>Stay with Dr. Likhit.Doctor Garden   Loft - Premium Private Rooftop Room</p>
+            <h5><u>₹18,433</u></h5>
+            <p>for 7 days.</p>
+            <div class="card-rating"><i class="fa fa-star"></i>⭐5.0</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <div class="card">
+          <span class="tag">❤️Guest favourite</span>
+          <img src="assets/image/bnglr 6.jpg" alt="Room">
+          <div class="card-info">
+            <h4>Room in Bengaluru Urban</h4>
+            <p>Stay with Dimple  Tell A Tale</p>
+            <h5><u>₹13,113</u></h5>
+            <p>for 7 days.</p>
+            <div class="card-rating"><i class="fa fa-star"></i>⭐4.9</div>
+          </div>
+          <button class="heart" (click)="toggleHeart($event)"><i class="fas fa-heart"></i></button>
+        </div>
+      </div>
+      <button class="scroll-btn right">❯</button>
+    </div>
+  </section>
+</div>

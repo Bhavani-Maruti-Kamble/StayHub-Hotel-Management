@@ -1,0 +1,24 @@
+.reservation-container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.reservation-container h2 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+th {
+  background-color: #f4f4f4;
+}

@@ -1,0 +1,25 @@
+<div class="reservation-container">
+  <h2>Reservations</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Room</th>
+        <th>Check-In</th>
+        <th>Check-Out</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let res of reservations">
+        <td>{{ res.id }}</td>
+        <td>{{ res.user }}</td>
+        <td>{{ res.room }}</td>
+        <td>{{ res.checkIn }}</td>
+        <td>{{ res.checkOut }}</td>
+        <td>{{ res.status }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
