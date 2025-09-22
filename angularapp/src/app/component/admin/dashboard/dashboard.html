@@ -1,42 +1,87 @@
-<div class="admin-dashboard">
-  <header class="dashboard-header">
-    <h1>🏨 Admin Dashboard</h1>
-    <div class="admin-info">
-      <span class="welcome-text">Welcome, Admin!</span>
-      <button routerLink="/admin/login" class="logout-btn">Logout</button>
-    </div>
-  </header>
+<header class="dashboard-header">
+  <h1>🏨 Admin Dashboard</h1>
 
-  <div class="dashboard-stats">
-    <div class="stat-card">
-      <div class="stat-icon">👥</div>
-      <div class="stat-info">
-        <h3>{{ totalUsers }}</h3>
-        <p>Total Users</p>
+ <!-- Account Section -->
+<div class="admin-account" (click)="toggleDropdown(); $event.stopPropagation()">
+  <div class="admin-avatar">
+    <span *ngIf="!adminAvatar">{{ adminInitial }}</span>
+    <img *ngIf="adminAvatar" [src]="adminAvatar" alt="Admin Avatar" />
+  </div>
+  <div class="account-info">
+    <span class="welcome-text">Welcome, {{ adminName }}</span>
+    <button class="dropdown-toggle">▼</button>
+  </div>
+
+  <ul class="dropdown-menu" *ngIf="showDropdown">
+    <li>
+      <a (click)="toggleSection('profile'); $event.stopPropagation()">👤 Profile</a>
+      <div *ngIf="activeSection === 'profile'" class="dropdown-content">
+        <label>
+          Name: <input type="text" [(ngModel)]="tempName">
+        </label>
+        <label>
+          Email: <input type="email" [(ngModel)]="tempEmail">
+        </label>
+        <button (click)="saveProfile()">💾 Save</button>
       </div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">🏨</div>
-      <div class="stat-info">
-        <h3>{{ totalHotels }}</h3>
-        <p>Total Hotels</p>
+    </li>
+
+    <li>
+      <a (click)="toggleSection('settings'); $event.stopPropagation()">⚙️ Settings</a>
+      <div *ngIf="activeSection === 'settings'" class="dropdown-content">
+        <label>
+          <input type="checkbox" [(ngModel)]="darkMode"> Enable Dark Mode
+        </label>
+        <label>
+          <input type="checkbox" [(ngModel)]="notifications"> Enable Notifications
+        </label>
+        <button (click)="saveSettings()">💾 Save</button>
       </div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">📅</div>
-      <div class="stat-info">
-        <h3>{{ totalReservations }}</h3>
-        <p>Reservations</p>
-      </div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">💰</div>
-      <div class="stat-info">
-        <h3>₹{{ totalRevenue }}</h3>
-        <p>Total Revenue</p>
-      </div>
+    </li>
+
+    <li>
+      <a (click)="logout(); $event.stopPropagation()">🚪 Logout</a>
+    </li>
+  </ul>
+</div>
+
+</header>
+
+
+
+
+
+ <div class="dashboard-stats-strip">
+  <div class="stat-box">
+    <div class="stat-icon">👥</div>
+    <div class="stat-info">
+      <h4>{{ totalUsers }}</h4>
+      <p>Users</p>
     </div>
   </div>
+  <div class="stat-box">
+    <div class="stat-icon">🏨</div>
+    <div class="stat-info">
+      <h4>{{ totalHotels }}</h4>
+      <p>Hotels</p>
+    </div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-icon">📅</div>
+    <div class="stat-info">
+      <h4>{{ totalReservations }}</h4>
+      <p>Reservations</p>
+    </div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-icon">💰</div>
+    <div class="stat-info">
+      <h4>₹{{ totalRevenue }}</h4>
+      <p>Revenue</p>
+    </div>
+  </div>
+</div>
+
 
   <div class="management-section">
     <h2>Management Modules</h2>
@@ -59,7 +104,7 @@
         </div>
       </div>
 
-      <div class="management-card" routerLink="/admin/hotel-details">
+      <div class="management-card" routerLink="/hotel-details">
         <div class="card-icon">🔍</div>
         <h3>Hotel Details</h3>
         <p>View and browse hotel listings</p>
@@ -124,4 +169,4 @@
       <button class="quick-btn" (click)="systemSettings()">⚙️ Settings</button>
     </div>
   </div>
-</div>
+ 

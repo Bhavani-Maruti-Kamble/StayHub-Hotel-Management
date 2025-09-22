@@ -1,0 +1,98 @@
+<div class="payment-page">
+
+  <!-- Left: Payment -->
+  <div class="left">
+    <div class="card payment-card">
+      <h2>Payment</h2>
+
+      <!-- Payment Methods -->
+      <div class="payment-methods">
+        <label *ngFor="let method of paymentMethods" 
+               class="payment-option" 
+               [class.selected]="selectedPaymentMethod === method.value">
+          <input type="radio" name="paymentMethod" [value]="method.value" [(ngModel)]="selectedPaymentMethod" />
+          <img [src]="method.icon" alt="{{ method.name }}" />
+          <span>{{ method.name }}</span>
+        </label>
+      </div>
+
+      <!-- Card Payment Form -->
+      <div *ngIf="selectedPaymentMethod === 'card'" class="card-form-container">
+        <form [formGroup]="paymentForm" (ngSubmit)="processPayment()">
+
+          <label class="field">
+            <span>Cardholder Name</span>
+            <input type="text" formControlName="cardHolder" placeholder="Name on card" />
+            <small class="error" *ngIf="getFieldError('cardHolder')">{{ getFieldError('cardHolder') }}</small>
+          </label>
+
+          <label class="field">
+            <span>Card Number</span>
+            <input type="text" formControlName="cardNumber" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19"/>
+            <small class="error" *ngIf="getFieldError('cardNumber')">{{ getFieldError('cardNumber') }}</small>
+          </label>
+
+          <div class="two-col">
+            <label class="field">
+              <span>Expiry (MM/YY)</span>
+              <input type="text" formControlName="expiry" placeholder="MM/YY" maxlength="7" />
+              <small class="error" *ngIf="getFieldError('expiry')">{{ getFieldError('expiry') }}</small>
+            </label>
+
+            <label class="field">
+              <span>CVV</span>
+              <input type="password" formControlName="cvv" placeholder="123" maxlength="4" />
+              <small class="error" *ngIf="getFieldError('cvv')">{{ getFieldError('cvv') }}</small>
+            </label>
+          </div>
+
+          <label class="checkbox">
+            <input type="checkbox" formControlName="saveCard" /> Save card for future payments
+          </label>
+
+          <div class="actions">
+            <button type="submit" class="pay-btn" [disabled]="processing || paymentForm.invalid">
+              <span *ngIf="!processing">Pay ₹{{ total }}</span>
+              <span *ngIf="processing">Processing…</span>
+            </button>
+
+            <button type="button" class="cancel-btn" (click)="paymentForm.reset({ role: 'CUSTOMER' })" [disabled]="processing">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Wallet Payments -->
+      <div *ngIf="selectedPaymentMethod !== 'card'" class="other-payment">
+        <button class="pay-btn" (click)="processOtherPayment()" [disabled]="processing">
+          Pay with {{ selectedPaymentMethod | titlecase }}
+        </button>
+        <small class="note">You will be redirected to {{ selectedPaymentMethod | titlecase }} to complete your payment.</small>
+      </div>
+
+      <!-- Server Messages -->
+      <div class="server-messages">
+        <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Right: Booking Summary -->
+  <div class="right">
+    <div class="card summary-card">
+      <h3>Booking Summary</h3>
+      <div class="row"><span>Booking ID</span> <strong>{{ booking.id }}</strong></div>
+      <div class="row"><span>Hotel</span> <strong>{{ booking.hotelName }}</strong></div>
+      <div class="row"><span>Room</span> <strong>{{ booking.roomType }}</strong></div>
+      <div class="row"><span>Dates</span> <strong>{{ booking.checkIn }} → {{ booking.checkOut }}</strong></div>
+      <div class="divider"></div>
+      <div class="row"><span>Price ({{ booking.nights }} nights)</span> <strong>₹{{ subtotal }}</strong></div>
+      <div class="row"><span>Taxes ({{ booking.taxesPercent }}%)</span> <strong>₹{{ taxes }}</strong></div>
+      <div class="divider"></div>
+      <div class="row total"><span>Total</span> <strong>₹{{ total }}</strong></div>
+      <small class="note">You will be charged in your selected currency. For production integrate with a secure payment gateway.</small>
+    </div>
+  </div>
+
+</div>

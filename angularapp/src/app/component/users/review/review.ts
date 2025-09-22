@@ -1,31 +1,30 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-review',
-  standalone: true,
-  imports: [FormsModule],
+  standalone: true,               // ✅ Make it standalone
   templateUrl: './review.html',
-  styleUrls: ['./review.css']
+  styleUrls: ['./review.css'],
+imports: [CommonModule, FormsModule]          // ✅ Import FormsModule for ngModel
 })
 export class Review {
-  reviews = [
-    { name: 'John Doe', rating: 5, comment: 'Amazing experience, highly recommend!' },
-    { name: 'Jane Smith', rating: 4, comment: 'Very comfortable stay, will come again.' }
-  ];
+  reviewerName: string = '';
+  rating: number = 0;
+  comment: string = '';
 
-  newReview = {
-    name: '',
-    rating: 0,
-    comment: ''
-  };
+  ratings: number[] = [1, 2, 3, 4, 5];
 
   submitReview() {
-    if (this.newReview.name && this.newReview.rating && this.newReview.comment) {
-      this.reviews.push({ ...this.newReview });
-      this.newReview = { name: '', rating: 0, comment: '' }; // clear form
+    if (this.reviewerName && this.rating && this.comment) {
+      alert(`Thank you ${this.reviewerName} for your review!`);
+      // Clear form
+      this.reviewerName = '';
+      this.rating = 0;
+      this.comment = '';
     } else {
-      alert('Please fill all fields');
+      alert('Please fill all fields.');
     }
   }
 }

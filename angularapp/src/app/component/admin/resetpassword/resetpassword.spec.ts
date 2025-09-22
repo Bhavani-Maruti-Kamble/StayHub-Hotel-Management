@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { UserDashboard } from './dashboard';
+import { Resetpassword } from './resetpassword';
 
-describe('Dashboard', () => {
-  let component:UserDashboard ;
-  let fixture: ComponentFixture<UserDashboard >;
+describe('Resetpassword', () => {
+  let component: Resetpassword;
+  let fixture: ComponentFixture<Resetpassword>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [UserDashboard ]
+      imports: [Resetpassword]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(UserDashboard );
+    fixture = TestBed.createComponent(Resetpassword);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

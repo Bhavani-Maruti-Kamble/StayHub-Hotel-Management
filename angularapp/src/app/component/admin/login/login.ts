@@ -2,11 +2,12 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router'; 
 
 @Component({
   selector: 'app-admin-login',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, RouterLink], 
   templateUrl: './login.html',
   styleUrls: ['./login.css']
 })
@@ -38,6 +39,7 @@ export class LoginComponent {
   }
 
   onForgotPassword(): void {
-    alert('Forgot password functionality will be implemented soon!');
-  }
+  this.router.navigate(['/resetpassword'], { queryParams: { from: 'admin' } });
+}
+
 }

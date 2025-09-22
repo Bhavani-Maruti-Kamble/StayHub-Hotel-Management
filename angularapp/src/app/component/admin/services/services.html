@@ -1,0 +1,67 @@
+<!-- Background wrapper -->
+<div class="services-page">
+
+<header class="navbar">
+  <div class="logo">
+    <i class="fas fa-hotel"></i> StayHub
+  </div>
+
+  <nav class="nav-links">
+    <a routerLink="/hotel-details" class="nav-btn">
+      <i class="fa-solid fa-building"></i> 🏠 Homes
+    </a>
+
+    <a routerLink="/admin/experience" class="nav-btn">
+      ✈️ Experiences
+    </a>
+
+    <a routerLink="/services" class="nav-btn active">
+      🛎️ Services
+    </a>
+  </nav>
+
+  <div class="actions">
+    <a href="#" class="host-btn">Become a Host🔥</a>
+    <button class="icon-btn lang">🌐</button>
+    <button routerLink="/admin/dashboard" class="back-button">← Back</button>
+  </div>
+</header>
+
+
+  <!-- Hero / Search Section -->
+  <section class="hero">
+    <h1>Discover Our Services</h1>
+    <p>Everything you need for a perfect stay, all in one place.</p>
+    <div class="search-bar">
+      <input type="text" placeholder="Search for a service..." />
+      <button class="search-btn">🔍</button>
+    </div>
+  </section>
+
+  <!-- Featured Services -->
+  <section class="featured-services">
+    <h2>Popular Services</h2>
+    <div class="services-grid">
+      <div class="service-card" *ngFor="let service of services">
+        <div class="icon">
+          <i [class]="service.icon"></i>
+        </div>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
+        <button class="details-btn">Learn More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Optional: Highlight banners / categories -->
+  <section class="service-categories">
+    <h2>Service Categories</h2>
+    <div class="categories-grid">
+      <div class="category-card" *ngFor="let cat of serviceCategories">
+        <img [src]="cat.image" alt="{{cat.title}}" />
+        <h4>{{ cat.title }}</h4>
+      </div>
+    </div>
+  </section>
+
+</div>

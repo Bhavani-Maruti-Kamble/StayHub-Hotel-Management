@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { UserService } from '../../../services/user';
+import { User } from '../../../models/user.model';
 
 @Component({
   selector: 'app-user-login',
@@ -10,37 +12,41 @@ import { CommonModule } from '@angular/common';
   templateUrl: './login.html',
   styleUrls: ['./login.css']
 })
-export class UserLoginComponent {
+export class Login {
   email: string = '';
   password: string = '';
   errorMsg: string = '';
-name: any;
-phone: any;
-confirmPassword: any;
+  name: any;
+  phone: any;
+  confirmPassword: any;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private userService: UserService) {}
 
   onSubmit(): void {
     this.errorMsg = '';
 
-    // Basic validation
     if (!this.email || !this.password) {
       this.errorMsg = 'Please enter both email and password.';
       return;
     }
 
-    // Simple dummy credentials for testing - any email/password combination works
-    if (this.email && this.password) {
-      // Successful login with any credentials
-      alert('Login successful! Welcome to User Dashboard');
-      this.router.navigate(['/user/dashboard']); // navigate to user dashboard
-    } else {
-      // This should never happen due to validation above
-      this.errorMsg = 'Please enter both email and password.';
-    }
+    // ✅ Save user to backend (dummy example)
+    const user: User = { name: this.name || 'Guest', email: this.email, phone: this.phone || '', role: 'CUSTOMER' };
+    this.userService.createUser(user).subscribe({
+      next: (res) => {
+        // Save logged-in user in localStorage
+        localStorage.setItem('loggedInUser', JSON.stringify(res));
+        // Navigate to hotel-details
+        this.router.navigate(['/hotel-details']);
+      },
+      error: (err) => {
+        console.error(err);
+        this.errorMsg = 'Login failed. Please try again.';
+      }
+    });
   }
 
   onForgotPassword(): void {
-    alert('Forgot password functionality will be implemented soon!');
+    this.router.navigate(['/resetpassword'], { queryParams: { from: 'user' } });
   }
 }

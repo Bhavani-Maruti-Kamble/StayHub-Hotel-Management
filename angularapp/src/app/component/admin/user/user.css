@@ -1,7 +1,7 @@
 /* User Management Styles */
 .user-management-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+ background: linear-gradient(135deg, #00d2ff, #3a7bd5, #6a11cb, #ff0099);
   padding: 20px;
 }
 
@@ -24,7 +24,7 @@
 }
 
 .add-user-btn {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+   background: linear-gradient(135deg, #00d2ff, #3a7bd5, #6a11cb, #ff0099);
   color: white;
   border: none;
   padding: 12px 24px;
@@ -107,7 +107,7 @@
 }
 
 .submit-btn {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+ background: linear-gradient(135deg, #00d2ff, #3a7bd5, #6a11cb, #ff0099);
   color: white;
   border: none;
   padding: 12px 30px;
@@ -184,7 +184,7 @@
 
 .search-input:focus {
   outline: none;
-  border-color: #667eea;
+  background: linear-gradient(135deg, #00d2ff, #3a7bd5, #6a11cb, #ff0099);
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 

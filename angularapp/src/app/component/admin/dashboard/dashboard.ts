@@ -1,20 +1,35 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
+import { FormsModule } from '@angular/forms'; 
 
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, FormsModule],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css']
 })
 export class AdminDashboard implements OnInit {
-  // Dashboard statistics
-  totalUsers: number = 0;
-  totalHotels: number = 0;
-  totalReservations: number = 0;
-  totalRevenue: number = 0;
+  totalUsers = 0;
+  totalHotels = 0;
+  totalReservations = 0;
+  totalRevenue = 0;
+
+  // Admin profile info
+  adminName = 'Admin';
+  adminEmail = 'admin@stayhub.com';
+  adminAvatar: string | null = null;
+  
+  // Dropdown and sections
+  showDropdown = false;
+  activeSection: 'profile' | 'settings' | null = null;
+
+  // Editable temp variables
+  tempName = '';
+  tempEmail = '';
+  darkMode = false;
+  notifications = true;
 
   constructor(private router: Router) {}
 
@@ -23,30 +38,65 @@ export class AdminDashboard implements OnInit {
   }
 
   private loadDashboardData(): void {
-    // Simulate loading dashboard data
-    // In a real application, these would come from API calls
     this.totalUsers = 156;
     this.totalHotels = 24;
     this.totalReservations = 89;
     this.totalRevenue = 125000;
+
+    const storedAvatar = localStorage.getItem('adminAvatar');
+    if (storedAvatar) this.adminAvatar = storedAvatar;
   }
 
-  // Quick action methods
-  addNewUser(): void {
-    this.router.navigate(['/admin/users']);
-    // You could also open a modal or form here
+  addNewUser() { this.router.navigate(['/admin/users']); }
+  addNewHotel() { this.router.navigate(['/admin/hotels']); }
+  viewReports() { this.router.navigate(['/admin/analytics']); }
+  systemSettings() { this.router.navigate(['/admin/settings']); }
+
+  toggleDropdown() { this.showDropdown = !this.showDropdown; }
+
+  toggleSection(section: 'profile' | 'settings') {
+    if (this.activeSection === section) {
+      this.activeSection = null;
+    } else {
+      this.activeSection = section;
+      if (section === 'profile') {
+        this.tempName = this.adminName;
+        this.tempEmail = this.adminEmail;
+      }
+    }
   }
 
-  addNewHotel(): void {
-    this.router.navigate(['/admin/hotels']);
-    // You could also open a modal or form here
+  saveProfile() {
+    this.adminName = this.tempName;
+    this.adminEmail = this.tempEmail;
+    this.activeSection = null;
   }
 
-  viewReports(): void {
-    this.router.navigate(['/admin/analytics']);
+  saveSettings() {
+    alert('Settings saved!');
+    this.activeSection = null;
   }
 
-  systemSettings(): void {
-    alert('System settings functionality will be implemented soon!');
+  editProfile() { this.toggleSection('profile'); }
+
+  logout() {
+    localStorage.removeItem('adminToken');
+    localStorage.removeItem('adminAvatar');
+    this.router.navigate(['/admin/login']);
   }
+
+  get adminInitial(): string {
+    return this.adminName ? this.adminName.charAt(0).toUpperCase() : 'A';
+  }
+
+  // Close dropdown when clicking outside
+@HostListener('document:click', ['$event'])
+clickOutside(event: Event) {
+  const target = event.target as HTMLElement;
+  if (!target.closest('.admin-account')) {
+    this.showDropdown = false;
+    this.activeSection = null;
+  }
+}
+
 }

@@ -1,5 +1,6 @@
 package com.example.stayhub.model;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import jakarta.persistence.*;
@@ -19,6 +20,9 @@ public class User {
     private String phone;
     private String password;
     private String role; // CUSTOMER / ADMIN
+
+      private LocalDateTime lastLogin;
+  
  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
   private List<Reservation> reservations;
 

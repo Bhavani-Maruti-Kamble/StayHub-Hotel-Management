@@ -1,6 +1,7 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { User } from '../../models/user.model';
 
 @Component({
   selector: 'app-hotel-details',
@@ -9,16 +10,48 @@ import { RouterLink } from '@angular/router';
   templateUrl: './hotel-details.html',
   styleUrls: ['./hotel-details.css']
 })
-export class HotelDetailsComponent implements OnInit, AfterViewInit {
-room: any;
-rateRoom(arg0: any) {
-throw new Error('Method not implemented.');
-}
+export class HotelDetails implements OnInit, AfterViewInit {
+  dashboardOpen = false;
+  loggedInUser: User | null = null; // ✅ store logged-in user
 
-  constructor() { }
+  constructor(private router: Router) { }
+
+  toggleDashboard() {
+    console.log('Menu clicked'); 
+    this.dashboardOpen = !this.dashboardOpen;
+  }
+
+  reloadHome(): void {
+    const currentUrl = this.router.url;
+
+    const body = document.querySelector('body');
+    if (body) {
+      body.style.opacity = '0.3';
+    }
+
+    this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+      this.router.navigate([currentUrl]).then(() => {
+        if (body) {
+          body.style.transition = 'opacity 0.2s';
+          body.style.opacity = '1';
+        }
+      });
+    });
+  }
+
+  room: any;
+
+  rateRoom(arg0: any) {
+    throw new Error('Method not implemented.');
+  }
 
   ngOnInit(): void {
-    // Initialize component
+    // ✅ Fetch logged-in user from localStorage for display
+    const userJson = localStorage.getItem('loggedInUser');
+    if (userJson) {
+      this.loggedInUser = JSON.parse(userJson);
+      
+    }
   }
 
   ngAfterViewInit(): void {
@@ -33,28 +66,15 @@ throw new Error('Method not implemented.');
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Set canvas size
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
-
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
-    // Glitter particles
-    const particles: Array<{
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      size: number;
-      opacity: number;
-      life: number;
-      maxLife: number;
-    }> = [];
+    const particles: Array<{ x: number; y: number; vx: number; vy: number; size: number; opacity: number; life: number; maxLife: number }> = [];
 
-    // Create particles
     const createParticle = () => {
       particles.push({
         x: Math.random() * canvas.width,
@@ -68,37 +88,28 @@ throw new Error('Method not implemented.');
       });
     };
 
-    // Animation loop
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Create new particles occasionally
-      if (Math.random() < 0.1) {
-        createParticle();
-      }
+      if (Math.random() < 0.1) createParticle();
 
-      // Update and draw particles
       for (let i = particles.length - 1; i >= 0; i--) {
-        const particle = particles[i];
-        
-        particle.x += particle.vx;
-        particle.y += particle.vy;
-        particle.life++;
-        
-        // Fade out over time
-        particle.opacity = (1 - particle.life / particle.maxLife) * 0.8;
-        
-        if (particle.life >= particle.maxLife || particle.opacity <= 0) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life++;
+        p.opacity = (1 - p.life / p.maxLife) * 0.8;
+
+        if (p.life >= p.maxLife || p.opacity <= 0) {
           particles.splice(i, 1);
           continue;
         }
 
-        // Draw particle
         ctx.save();
-        ctx.globalAlpha = particle.opacity;
+        ctx.globalAlpha = p.opacity;
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
-        ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
@@ -110,31 +121,24 @@ throw new Error('Method not implemented.');
   }
 
   private initCarousel(): void {
-    // Initialize carousel functionality
     const carousels = document.querySelectorAll('.carousel');
-    
+
     carousels.forEach(carousel => {
       const leftBtn = carousel.querySelector('.scroll-btn.left') as HTMLButtonElement;
       const rightBtn = carousel.querySelector('.scroll-btn.right') as HTMLButtonElement;
       const cards = carousel.querySelector('.cards') as HTMLElement;
 
       if (leftBtn && rightBtn && cards) {
-        leftBtn.addEventListener('click', () => {
-          cards.scrollBy({ left: -300, behavior: 'smooth' });
-        });
-
-        rightBtn.addEventListener('click', () => {
-          cards.scrollBy({ left: 300, behavior: 'smooth' });
-        });
+        leftBtn.addEventListener('click', () => cards.scrollBy({ left: -300, behavior: 'smooth' }));
+        rightBtn.addEventListener('click', () => cards.scrollBy({ left: 300, behavior: 'smooth' }));
       }
     });
   }
 
-  // Heart button functionality
   toggleHeart(event: Event): void {
     const button = event.target as HTMLElement;
     const heart = button.querySelector('i');
-    
+
     if (heart) {
       if (heart.classList.contains('fas')) {
         heart.classList.remove('fas');
@@ -148,7 +152,6 @@ throw new Error('Method not implemented.');
     }
   }
 
-  // Search functionality
   onSearch(): void {
     const where = (document.getElementById('where') as HTMLInputElement)?.value;
     const checkin = (document.getElementById('checkin') as HTMLInputElement)?.value;
@@ -156,7 +159,6 @@ throw new Error('Method not implemented.');
     const who = (document.getElementById('who') as HTMLInputElement)?.value;
 
     console.log('Search parameters:', { where, checkin, checkout, who });
-    // Implement search logic here
     alert(`Searching for: ${where || 'Any destination'} from ${checkin || 'Any date'} to ${checkout || 'Any date'} for ${who || 'Any number of guests'}`);
   }
 }

@@ -4,10 +4,10 @@
     <button class="add-user-btn" (click)="showAddUserForm()">+ Add New User</button>
   </header>
 
-  <!-- Add/Edit User Form -->
-  <div class="user-form-container"  >
-    <h3>{{ isEditMode ? 'Edit User' : 'Add New User' }}</h3>
-    <form [formGroup]="userForm" (ngSubmit)="submitUser()">
+ <!-- Add/Edit User Form -->
+<div class="user-form-container" *ngIf="showForm">
+  <h3>{{ isEditMode ? 'Edit User' : 'Add New User' }}</h3>
+  <form [formGroup]="userForm" (ngSubmit)="submitUser()">
       <div class="form-row">
         <div class="form-group">
           <label>Name:</label>
@@ -45,14 +45,14 @@
         </div>
       </div>
 
-      <div class="form-actions">
-        <button type="submit" [disabled]="userForm.invalid" class="submit-btn">
-          {{ isEditMode ? 'Update User' : 'Add User' }}
-        </button>
-        <button type="button" (click)="cancelForm()" class="cancel-btn">Cancel</button>
-      </div>
-    </form>
-  </div>
+       <div class="form-actions">
+      <button type="submit" [disabled]="userForm.invalid" class="submit-btn">
+        {{ isEditMode ? 'Update User' : 'Add User' }}
+      </button>
+      <button type="button" (click)="cancelForm()" class="cancel-btn">Cancel</button>
+    </div>
+  </form>
+</div>
 
   <!-- Users Table -->
   <div class="users-table-container">

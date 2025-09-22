@@ -103,7 +103,8 @@ export class User implements OnInit {
     } else {
       // Add new user
       const newUser: UserData = {
-        userId: Math.max(...this.users.map(u => u.userId)) + 1,
+        userId: this.users.length > 0 ? Math.max(...this.users.map(u => u.userId)) + 1 : 1,
+
         name: formData.name,
         email: formData.email,
         phone: formData.phone,

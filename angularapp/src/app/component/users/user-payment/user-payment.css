@@ -1,0 +1,133 @@
+.payment-page {
+  display: flex;
+  gap: 30px;
+  padding: 30px;
+  font-family: 'Inter', sans-serif;
+}
+
+.left, .right { flex: 1; }
+
+/* Card Containers */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Payment Method Selection */
+.payment-methods {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 120px;
+}
+
+.payment-option.selected {
+ 
+
+  border-color: #007aff;
+  background: #f0f8ff;
+}
+
+.payment-option img {
+  width: 32px;
+  height: 32px;
+}
+
+/* Form Fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.two-col {
+  display: flex;
+  gap: 15px;
+}
+
+.checkbox {
+  margin: 15px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.pay-btn {
+  flex: 1;
+  background: #007aff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pay-btn:hover:not(:disabled) {
+  background: #005ecb;
+}
+
+.cancel-btn {
+  flex: 1;
+  background: #f5f5f5;
+  color: #333;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.server-messages {
+  margin-top: 15px;
+}
+
+.server-messages .success { color: green; }
+.server-messages .error { color: red; }
+
+/* Booking Summary */
+.summary-card .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.divider { border-top: 1px solid #eee; margin: 8px 0; }
+
+.total {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.note {
+  font-size: 12px;
+  color: #666;
+  margin-top: 10px;
+}
+
+/* Responsive */
+@media(max-width: 900px) {
+  .payment-page {
+    flex-direction: column;
+  }
+}
